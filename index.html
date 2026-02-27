@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prof. Jeffrey's Digital Literacy and AI Utilization</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="#" class="logo">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Prof. Jeffrey's <strong>DL & AI</strong></span>
+                </a>
+                <nav class="nav">
+                    <a href="#templates" class="nav-link active">강의자료 템플릿</a>
+                    <a href="#generator" class="nav-link">AI 자료생성</a>
+                    <a href="#library" class="nav-link">자료실</a>
+                    <a href="#dashboard" class="nav-link">대시보드</a>
+                    <a href="#about" class="nav-link">소개</a>
+                </nav>
+                <button class="mobile-menu-btn" aria-label="메뉴">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">AI-Powered Learning Platform</div>
+                <h1>디지털 리터러시 &<br>AI 활용 강의자료</h1>
+                <p>대학생과 성인 학습자를 위한 디지털 리터러시 및 AI 활용 강의자료를<br>
+                   템플릿으로 바로 사용하거나 AI로 맞춤 생성하세요.</p>
+                <div class="hero-buttons">
+                    <a href="#templates" class="btn btn-primary">
+                        <i class="fas fa-book-open"></i> 템플릿 둘러보기
+                    </a>
+                    <a href="#generator" class="btn btn-secondary">
+                        <i class="fas fa-robot"></i> AI로 생성하기
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">14+</span>
+                        <span class="stat-label">사전 제작 템플릿</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">AI</span>
+                        <span class="stat-label">맞춤 자료 생성</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">PDF</span>
+                        <span class="stat-label">다운로드 지원</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-bg-decoration"></div>
+    </section>
+
+    <!-- Templates Section -->
+    <section id="templates" class="section templates-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>사전 제작 강의자료 템플릿</h2>
+                <p>바로 사용할 수 있는 전문 강의자료를 다운로드하세요</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-category="all">전체</button>
+                <button class="filter-btn" data-category="digital-literacy">디지털 리터러시</button>
+                <button class="filter-btn" data-category="ai-basics">AI 기초</button>
+                <button class="filter-btn" data-category="ai-tools">AI 도구 활용</button>
+                <button class="filter-btn" data-category="ai-ethics">AI 윤리</button>
+                <button class="filter-btn" data-category="data-literacy">데이터 리터러시</button>
+                <button class="filter-btn" data-category="google-workspace">구글 워크스페이스</button>
+            </div>
+
+            <!-- Template Cards -->
+            <div class="card-grid" id="templateGrid">
+                <!-- Cards will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Generator Section -->
+    <section id="generator" class="section generator-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-robot"></i> AI 강의자료 생성기</h2>
+                <p>주제와 조건을 입력하면 AI가 맞춤형 강의자료를 생성합니다</p>
+            </div>
+
+            <div class="generator-layout">
+                <!-- Input Panel -->
+                <div class="generator-input">
+                    <div class="input-card">
+                        <h3><i class="fas fa-cog"></i> 생성 옵션</h3>
+
+                        <div class="form-group">
+                            <label for="topicSelect">주제 카테고리</label>
+                            <select id="topicSelect">
+                                <option value="">직접 입력</option>
+                                <optgroup label="📘 디지털 리터러시">
+                                    <option value="디지털 리터러시의 이해와 핵심 역량">디지털 리터러시의 이해와 핵심 역량</option>
+                                    <option value="온라인 정보 평가와 팩트체크 실전">온라인 정보 평가와 팩트체크 실전</option>
+                                    <option value="디지털 웰빙과 건강한 기술 사용">디지털 웰빙과 건강한 기술 사용</option>
+                                </optgroup>
+                                <optgroup label="🤖 AI 기초">
+                                    <option value="AI와 머신러닝 기초 개념">AI와 머신러닝 기초 개념</option>
+                                    <option value="생성형 AI 서비스 비교와 활용 전략">생성형 AI 서비스 비교와 활용 전략</option>
+                                </optgroup>
+                                <optgroup label="🛠️ AI 도구 활용">
+                                    <option value="프롬프트 엔지니어링 기초와 실전">프롬프트 엔지니어링 기초와 실전</option>
+                                    <option value="AI를 활용한 학술 글쓰기">AI를 활용한 학술 글쓰기</option>
+                                    <option value="AI 이미지 생성과 활용">AI 이미지 생성과 활용</option>
+                                    <option value="AI를 활용한 프레젠테이션 제작">AI를 활용한 프레젠테이션 제작</option>
+                                </optgroup>
+                                <optgroup label="⚖️ AI 윤리">
+                                    <option value="AI 윤리와 편향 문제">AI 윤리와 편향 문제</option>
+                                    <option value="AI 시대의 저작권과 지식재산권">AI 시대의 저작권과 지식재산권</option>
+                                </optgroup>
+                                <optgroup label="📊 데이터 리터러시">
+                                    <option value="데이터 리터러시 기초 - 데이터로 세상 읽기">데이터 리터러시 기초 - 데이터로 세상 읽기</option>
+                                    <option value="개인정보 보호와 디지털 보안">개인정보 보호와 디지털 보안</option>
+                                </optgroup>
+                                <optgroup label="💼 구글 워크스페이스">
+                                    <option value="구글 워크스페이스 핵심 서비스 완전 정복">구글 워크스페이스 핵심 서비스 완전 정복</option>
+                                    <option value="구글 스프레드시트 실전 활용">구글 스프레드시트 실전 활용</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customTopic">세부 주제 / 키워드</label>
+                            <input type="text" id="customTopic" placeholder="예: ChatGPT를 활용한 보고서 작성법">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="duration">강의 시간</label>
+                            <select id="duration">
+                                <option value="30">30분</option>
+                                <option value="50" selected>50분 (1교시)</option>
+                                <option value="75">75분</option>
+                                <option value="100">100분 (2교시)</option>
+                                <option value="150">150분 (3교시)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="format">자료 형태</label>
+                            <select id="format">
+                                <option value="lecture">강의 슬라이드 요약</option>
+                                <option value="handout">학습 핸드아웃</option>
+                                <option value="worksheet">실습 워크시트</option>
+                                <option value="quiz">퀴즈/평가문항</option>
+                                <option value="lesson-plan">수업 지도안</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="additionalReq">추가 요구사항</label>
+                            <textarea id="additionalReq" rows="3" placeholder="예: 실습 활동을 포함해주세요, 토론 주제도 추가해주세요"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="apiKey">Google Gemini API Key</label>
+                            <div class="api-key-wrapper">
+                                <input type="password" id="apiKey" placeholder="AIza...">
+                                <button class="toggle-key-btn" title="키 보기/숨기기">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <small class="form-help">
+                                <i class="fas fa-lock"></i> API 키는 브라우저에만 저장되며 외부로 전송되지 않습니다.
+                                <a href="https://aistudio.google.com/apikey" target="_blank">API 키 발급받기</a>
+                            </small>
+                        </div>
+
+                        <button class="btn btn-primary btn-full" id="generateBtn">
+                            <i class="fas fa-magic"></i> AI로 강의자료 생성
+                        </button>
+                        <button class="btn btn-outline btn-full" id="generateDemoBtn" style="margin-top: 8px;">
+                            <i class="fas fa-play"></i> 데모 생성 (API 키 불필요)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Output Panel -->
+                <div class="generator-output">
+                    <div class="output-card" id="outputCard">
+                        <div class="output-placeholder" id="outputPlaceholder">
+                            <i class="fas fa-file-alt"></i>
+                            <h3>생성된 강의자료가 여기에 표시됩니다</h3>
+                            <p>왼쪽에서 옵션을 설정하고 생성 버튼을 클릭하세요</p>
+                        </div>
+                        <div class="output-loading hidden" id="outputLoading">
+                            <div class="spinner"></div>
+                            <p>AI가 강의자료를 생성하고 있습니다...</p>
+                            <small>약 15-30초 소요됩니다</small>
+                        </div>
+                        <div class="output-content hidden" id="outputContent">
+                            <div class="output-toolbar">
+                                <h3 id="outputTitle"></h3>
+                                <div class="output-actions">
+                                    <button class="icon-btn" id="copyBtn" title="복사">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <button class="icon-btn" id="printBtn" title="인쇄">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                    <button class="icon-btn" id="downloadBtn" title="PDF 다운로드">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </button>
+                                    <button class="icon-btn" id="shareBtn" title="공유 링크">
+                                        <i class="fas fa-share-alt"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="output-body" id="outputBody"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Library Section -->
+    <section id="library" class="section library-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>강의자료실</h2>
+                <p>생성하거나 저장한 강의자료를 관리하세요</p>
+            </div>
+            <div class="library-toolbar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="librarySearch" placeholder="자료 검색...">
+                </div>
+                <button class="btn btn-outline" id="clearLibraryBtn">
+                    <i class="fas fa-trash"></i> 전체 삭제
+                </button>
+            </div>
+            <div class="library-grid" id="libraryGrid">
+                <div class="library-empty" id="libraryEmpty">
+                    <i class="fas fa-folder-open"></i>
+                    <h3>저장된 자료가 없습니다</h3>
+                    <p>AI로 강의자료를 생성하거나 템플릿을 저장하면 여기에 표시됩니다</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section dashboard-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-bar"></i> 학습 분석 대시보드</h2>
+                <p>강의자료 템플릿의 조회 현황과 학습 트렌드를 한눈에 확인하세요</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="dash-stats" id="dashStats">
+                <div class="dash-stat-card">
+                    <div class="dash-stat-icon blue"><i class="fas fa-eye"></i></div>
+                    <div class="dash-stat-info">
+                        <span class="dash-stat-number" id="statTotalViews">0</span>
+                        <span class="dash-stat-label">총 조회수</span>
+                    </div>
+                </div>
+                <div class="dash-stat-card">
+                    <div class="dash-stat-icon cyan"><i class="fas fa-calendar-day"></i></div>
+                    <div class="dash-stat-info">
+                        <span class="dash-stat-number" id="statTodayViews">0</span>
+                        <span class="dash-stat-label">오늘 조회수</span>
+                    </div>
+                </div>
+                <div class="dash-stat-card">
+                    <div class="dash-stat-icon amber"><i class="fas fa-fire"></i></div>
+                    <div class="dash-stat-info">
+                        <span class="dash-stat-number" id="statTopTemplate">-</span>
+                        <span class="dash-stat-label">인기 템플릿</span>
+                    </div>
+                </div>
+                <div class="dash-stat-card">
+                    <div class="dash-stat-icon green"><i class="fas fa-layer-group"></i></div>
+                    <div class="dash-stat-info">
+                        <span class="dash-stat-number" id="statCategoryCount">6</span>
+                        <span class="dash-stat-label">카테고리 수</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="dash-charts">
+                <div class="dash-chart-card">
+                    <h3><i class="fas fa-chart-bar"></i> 템플릿별 조회수</h3>
+                    <div class="chart-container">
+                        <canvas id="templateBarChart"></canvas>
+                    </div>
+                </div>
+                <div class="dash-chart-card">
+                    <h3><i class="fas fa-chart-pie"></i> 카테고리별 비율</h3>
+                    <div class="chart-container chart-container-sm">
+                        <canvas id="categoryDoughnutChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dash-charts">
+                <div class="dash-chart-card dash-chart-wide">
+                    <h3><i class="fas fa-chart-line"></i> 최근 7일 조회 트렌드</h3>
+                    <div class="chart-container">
+                        <canvas id="trendLineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Ranking + Recent Activity -->
+            <div class="dash-bottom">
+                <div class="dash-card">
+                    <h3><i class="fas fa-trophy"></i> 인기 템플릿 Top 5</h3>
+                    <div class="dash-ranking" id="dashRanking">
+                        <div class="dash-empty-state">데이터를 불러오는 중...</div>
+                    </div>
+                </div>
+                <div class="dash-card">
+                    <h3><i class="fas fa-clock"></i> 최근 접속 기록</h3>
+                    <div class="dash-timeline" id="dashTimeline">
+                        <div class="dash-empty-state">데이터를 불러오는 중...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Firebase Status -->
+            <div class="dash-firebase-status" id="dashFirebaseStatus">
+                <i class="fas fa-info-circle"></i>
+                <span>Firebase가 연결되지 않았습니다. 로컬 데이터로 대시보드를 표시합니다.</span>
+                <a href="https://console.firebase.google.com" target="_blank">Firebase 설정하기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>플랫폼 소개</h2>
+                <p>Prof. Jeffrey's Digital Literacy and AI Utilization 강의자료 플랫폼입니다</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>사전 제작 템플릿</h3>
+                    <p>디지털 리터러시, AI 기초, 프롬프트 엔지니어링 등 12개 이상의 전문 강의자료를 바로 활용할 수 있습니다.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon"><i class="fas fa-robot"></i></div>
+                    <h3>AI 맞춤 생성</h3>
+                    <p>Google Gemini API를 활용해 원하는 주제와 형태의 강의자료를 실시간으로 생성합니다. 프롬프트 최적화로 높은 품질을 보장합니다.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon"><i class="fas fa-download"></i></div>
+                    <h3>다운로드 & 공유</h3>
+                    <p>생성된 자료를 PDF로 다운로드하거나 인쇄할 수 있으며, 공유 링크를 통해 학생들에게 쉽게 배포할 수 있습니다.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>개인정보 보호</h3>
+                    <p>API 키는 브라우저에만 저장되며 외부 서버로 전송되지 않습니다. 모든 데이터는 로컬에서 관리됩니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <p>&copy; 2026 Prof. Jeffrey's Digital Literacy and AI Utilization - 제프리 교수의 디지털리터러시와 AI활용 강의자료 플랫폼</p>
+                <p class="footer-sub">본 플랫폼에서 생성된 강의자료는 교육 목적으로 자유롭게 사용할 수 있습니다.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Template Viewer Modal -->
+    <div class="modal-overlay hidden" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-toolbar">
+                <button class="btn btn-sm btn-primary" id="modalCopyBtn">
+                    <i class="fas fa-copy"></i> 복사
+                </button>
+                <button class="btn btn-sm btn-outline" id="modalPrintBtn">
+                    <i class="fas fa-print"></i> 인쇄
+                </button>
+                <button class="btn btn-sm btn-outline" id="modalDownloadBtn">
+                    <i class="fas fa-file-pdf"></i> PDF
+                </button>
+                <button class="btn btn-sm btn-outline" id="modalSaveBtn">
+                    <i class="fas fa-bookmark"></i> 자료실에 저장
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="modal-overlay hidden" id="shareModalOverlay">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h2>공유 링크</h2>
+                <button class="modal-close" id="shareModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom:12px;">아래 링크를 학생들에게 공유하세요:</p>
+                <div class="share-link-box">
+                    <input type="text" id="shareLinkInput" readonly>
+                    <button class="btn btn-sm btn-primary" id="shareLinkCopy">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+                <small class="form-help" style="margin-top:8px;display:block;">
+                    공유 링크는 자료 데이터를 URL에 인코딩하여 서버 없이 동작합니다.
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (compat mode) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+    <script src="js/templates-data.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
